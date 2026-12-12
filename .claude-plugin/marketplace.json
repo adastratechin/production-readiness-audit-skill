@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "praf",
+  "description": "PRAF-Core production readiness audit skills for AI agents.",
+  "owner": {
+    "name": "Ad Astra Tech",
+    "url": "https://adastratech.in"
+  },
+  "plugins": [
+    {
+      "name": "production-readiness-audit",
+      "description": "45-check PRAF-Core v1.1 production readiness audit for AI-generated and full-stack web apps.",
+      "source": "./",
+      "category": "security"
+    }
+  ]
+}

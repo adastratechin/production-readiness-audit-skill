@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PRAF-Core v1.1 Finding Schema",
+  "type": "object",
+  "required": [
+    "finding_id",
+    "title",
+    "domain",
+    "severity",
+    "confidence",
+    "status",
+    "assessment_method",
+    "evidence",
+    "impact",
+    "recommendation",
+    "verification"
+  ],
+  "properties": {
+    "finding_id": {
+      "type": "string",
+      "pattern": "^(SEC|IAM|DB|API|AI|INF|DEP|PERF|REL|CODE|OPS)-[0-9]{3}$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "domain": {
+      "enum": [
+        "SEC",
+        "IAM",
+        "DB",
+        "API",
+        "AI",
+        "INF",
+        "DEP",
+        "PERF",
+        "REL",
+        "CODE",
+        "OPS"
+      ]
+    },
+    "severity": {
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "informational"
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "confirmed",
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "status": {
+      "enum": [
+        "confirmed",
+        "suspected",
+        "accepted_risk",
+        "false_positive",
+        "resolved"
+      ]
+    },
+    "assessment_method": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "static_analysis",
+          "manual_review",
+          "runtime_test"
+        ]
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "file",
+        "description"
+      ],
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "line_start": {
+          "type": "integer"
+        },
+        "line_end": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "impact": {
+      "type": "string"
+    },
+    "recommendation": {
+      "type": "string"
+    },
+    "remediation_effort": {
+      "type": "string"
+    },
+    "verification": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

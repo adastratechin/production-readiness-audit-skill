@@ -1,0 +1,21 @@
+{
+  "name": "production-readiness-audit",
+  "interface": {
+    "displayName": "Production Readiness Audit"
+  },
+  "plugins": [
+    {
+      "name": "production-readiness-audit",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/adastratechin/production-readiness-audit-skill.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Security"
+    }
+  ]
+}

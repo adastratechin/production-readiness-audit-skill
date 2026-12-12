@@ -1,0 +1,28 @@
+{
+  "name": "production-readiness-audit",
+  "version": "1.1.0",
+  "description": "45-check PRAF-Core v1.1 production readiness audit for AI-generated and full-stack web apps.",
+  "author": {
+    "name": "Ad Astra Tech",
+    "url": "https://adastratech.in"
+  },
+  "homepage": "https://github.com/adastratechin/production-readiness-audit-skill",
+  "repository": "https://github.com/adastratechin/production-readiness-audit-skill",
+  "license": "MIT",
+  "keywords": ["security", "production-readiness", "audit", "supabase", "nextjs", "fastapi"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Production Readiness Audit",
+    "shortDescription": "45-check pre-launch production readiness audit",
+    "longDescription": "Audit AI-generated and full-stack web apps for security, IAM/BOLA, database/RLS, API, AI/LLM safety, infrastructure, deployment, performance, reliability, code quality, and operations gaps before launch.",
+    "developerName": "Ad Astra Tech",
+    "category": "Security",
+    "capabilities": ["Instructions"],
+    "websiteURL": "https://adastratech.in",
+    "defaultPrompt": [
+      "Run a production readiness audit on this repo before launch.",
+      "Check this app for security, RLS, and IAM blockers.",
+      "Audit this AI-built app for launch blockers."
+    ]
+  }
+}

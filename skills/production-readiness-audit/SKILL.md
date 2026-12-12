@@ -1,5 +1,5 @@
 ---
-name: praf-production-readiness
+name: production-readiness-audit
 description: Audit AI-generated and full-stack web applications (Next.js, React, Node.js, FastAPI, PostgreSQL, Supabase, Docker) for production readiness using the 45-check PRAF-Core v1.1 methodology across Security, IAM/BOLA, Database/RLS, API, AI/LLM Safety, Infrastructure, Deployment, Performance, Reliability, Code Quality, and Operations. Use when asked to review a repo before launch, check production readiness, audit an AI-built app, or harden security and deployment configs.
 license: MIT
 metadata:

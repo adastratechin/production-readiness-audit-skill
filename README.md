@@ -26,21 +26,30 @@ Turn your coding agent into a structured pre-launch auditor for AI-generated and
 
 ## Installation
 
-### Option 1: Install via `skills` CLI (Claude Code, Cursor, Codex, etc.)
-```bash
-npx skills add <your-github-username>/praf-production-readiness-skill
+### Option 1: Install from your agent's plugin marketplace
+```
+# Claude Code
+/plugin marketplace add adastratechin/production-readiness-audit-skill
+/plugin install production-readiness-audit@praf
 ```
 
-### Option 2: Manual Install (Claude Code / Cursor / Project-Local)
-Copy the `skills/praf-production-readiness` directory into your agent's skills folder:
+Marketplace manifests are included for Claude Code (`.claude-plugin/`), Codex (`.codex-plugin/`), GitHub Copilot (`.github/plugin/`), Grok (`.grok-plugin/`), Devin (`.devin-plugin/`), Qoder (`.qoder-plugin/`), and the universal agent marketplace spec (`.agents/plugins/`). Native adapters ship for Gemini CLI (`gemini-extension.json`), OpenCode (`opencode.json`), Cursor (`.cursor/rules/`), Cline (`.clinerules/`), Windsurf (`.windsurf/rules/`), Kiro (`.kiro/steering/`), GitHub Copilot (`AGENTS.md` + `.github/copilot-instructions.md`), Hermes (`plugin.yaml`), and OpenClaw (`.openclaw/skills/`).
+
+### Option 2: Install via `skills` CLI (20+ agents: Cursor, Cline, Amp, Codex, etc.)
+```bash
+npx skills add adastratechin/production-readiness-audit-skill
+```
+
+### Option 3: Manual Install
+Copy the `skills/production-readiness-audit` directory into your agent's skills folder:
 ```bash
 # Project-level (Claude Code / Cursor / compatible agents)
 mkdir -p .claude/skills
-cp -r skills/praf-production-readiness .claude/skills/
+cp -r skills/production-readiness-audit .claude/skills/
 
 # Or global user-level
 mkdir -p ~/.claude/skills
-cp -r skills/praf-production-readiness ~/.claude/skills/
+cp -r skills/production-readiness-audit ~/.claude/skills/
 ```
 
 ---
@@ -49,7 +58,7 @@ cp -r skills/praf-production-readiness ~/.claude/skills/
 
 Once installed, ask your coding agent in any repository:
 > *"Run a PRAF production readiness audit on this repo before launch."*  
-> *"Audit my Next.js + Supabase app for BOLA, RLS, and AI safety blockers using praf-production-readiness."*
+> *"Audit my Next.js + Supabase app for BOLA, RLS, and AI safety blockers using production-readiness-audit."*
 
 The agent will:
 1. Run `scripts/quick_static_check.py` (zero dependencies) to detect your stack and static blockers.

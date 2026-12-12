@@ -1,0 +1,18 @@
+{
+  "name": "production-readiness-audit",
+  "description": "45-check PRAF-Core v1.1 production readiness audit for AI-generated and full-stack web apps.",
+  "owner": {
+    "name": "Ad Astra Tech",
+    "url": "https://adastratech.in"
+  },
+  "plugins": [
+    {
+      "name": "production-readiness-audit",
+      "description": "45-check pre-launch production readiness audit across security, IAM, database, API, AI safety, infra, deployment, performance, reliability, code quality, and operations.",
+      "source": "./",
+      "category": "security",
+      "tags": ["security", "production-readiness", "audit", "supabase", "nextjs", "fastapi"],
+      "skills": "skills/"
+    }
+  ]
+}
