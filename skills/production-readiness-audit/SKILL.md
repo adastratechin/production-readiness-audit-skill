@@ -14,11 +14,12 @@ Evaluate an application repository against **45 prioritized production-readiness
 
 ## Core Operating Principles (Mandatory)
 
-1. **Evidence Over Opinion:** Every reported finding MUST cite an exact file path, line number (or absence of a required artifact), severity, confidence level, business impact, concrete fix, and verification step.
+1. **Evidence Over Opinion:** Every finding MUST cite file path, line (or missing artifact), severity, confidence, 1-line evidence + impact, concrete fix, and verification step.
 2. **Not Tested ≠ Passed:** Never mark a check as `PASS` if you did not inspect the relevant code or runtime environment. Mark unverified items explicitly as `NOT ASSESSED`.
 3. **Never Leak Secrets:** If you detect a hardcoded API key, JWT, password, or private key, **never print the raw secret value** in your output. Report only the file path, line number, and credential type, and advise immediate rotation.
 4. **Separate Severity from Confidence:** Do not label a heuristic guess as a confirmed critical vulnerability. Use `CONFIRMED`, `HIGH`, `MEDIUM`, or `LOW` confidence.
 5. **Read-Only by Default:** Do not modify source files, run destructive commands, or push changes unless the user explicitly asks to remediate findings after reviewing the report.
+6. **Be Concise:** Keep each finding to 3–4 tight lines using `references/report-template.md`. Omit clean `PASS` domains from the table (list in one line) and avoid repeating findings across sections.
 
 ---
 
@@ -64,5 +65,5 @@ Format your output using `references/report-template.md`.
 - If the user asks for machine-readable output (CI/CD or tracking), output JSON conforming to `references/finding-schema.json`.
 - Always include an explicit **Coverage Summary** (`Executed / Applicable` checks) and **Limitations** note.
 
-### Step 5: Offer Prioritized Remediation
-End by grouping P0/P1 launch blockers into a clean fix order (with estimated effort) and ask the user whether they want you to implement the P0/P1 fixes one by one and verify each fix.
+### Step 5: Offer Remediation
+Ask in one line whether the user wants you to implement and verify the P0/P1 blockers above.
